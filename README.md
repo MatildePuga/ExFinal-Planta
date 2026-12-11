@@ -20,51 +20,49 @@ Procurámos tornar a leitura dos dados mais intuitiva, recorrendo a uma represen
 
 Desta forma, o projeto procura transformar uma leitura técnica numa comunicação mais acessível e próxima do utilizador.
 
-![Representação gráfica da planta](https://github.com/MatildePuga/ExFinal-Planta/raw/main/images/pixelart.jpg)
 
 ## b) Referências
 
-Durante o desenvolvimento do projeto, procurámos referências que nos ajudassem a compreender como representar informação através de uma interface reduzida e de elementos gráficos simples.
+**Tamagotchi (Bandai, 1996):** cria uma relação emocional entre o utilizador e uma personagem digital que depende dos seus cuidados. Daqui retirámos a ideia de dar emoções a uma representação digital, para que o utilizador sinta responsabilidade pelas necessidades de outro ser.
 
-Uma das referências foi o universo dos **Tamagotchi**, particularmente a forma como comunicam o estado e as necessidades de um ser virtual através de pequenas representações gráficas e interações simples. Esta referência ajudou-nos a pensar na planta como um elemento visual com diferentes estados, em vez de apresentar apenas valores numéricos.
+![Descrição da imagem](images/tamagotchi.jpg)
 
-![Referência Tamagotchi](https://github.com/MatildePuga/ExFinal-Planta/raw/main/images/tamagotchi.jpg)
+**Lua (Mu Design):** um vaso inteligente que usa expressões faciais para comunicar as necessidades da planta, transformando dados de sensores em imagens fáceis de interpretar. Aproxima-se do nosso projeto pelo uso da personificação como forma de comunicação.
 
-Também explorámos representações gráficas em *pixel art*, que serviram de inspiração para desenvolver os desenhos personalizados apresentados no LCD. Esta linguagem permitiu-nos trabalhar com as limitações do ecrã e criar uma representação visual reconhecível com poucos píxeis.
+![Descrição da imagem](images/lua.jpg)
 
-![Referência pixel art](https://github.com/MatildePuga/ExFinal-Planta/raw/main/images/pixelart.jpg)
+**Pixel art:** estilo gráfico que usa pequenos píxeis, normalmente com poucas cores, para representar personagens, objetos e emoções. Permite-nos tirar partido das limitações do ecrã LCD e criar uma identidade visual simples, reconhecível e criativa.
 
-Para compreender melhor a construção de desenhos através de píxeis, consultámos o vídeo *upir: OLEDs are Everywhere*, que explora a criação de imagens em pequenos ecrãs.
+![Descrição da imagem](images/pixelart.jpg)
 
-Outra ferramenta utilizada foi o simulador Wokwi, que nos permitiu explorar possíveis ligações entre componentes e compreender melhor o funcionamento do circuito antes de trabalhar com os componentes físicos.
 
 ## c) Inputs / Outputs
 
-O projeto utiliza um sensor de humidade do solo como entrada e um ecrã LCD como principal saída de informação.
-
 **Input**
 
-- Sensor de humidade do solo: recolhe os valores analógicos correspondentes à humidade presente na terra.
-- O sensor está ligado ao pino analógico A0 do Arduino.
+O input principal é um sensor de humidade do solo, inserido na terra. A interação é desencadeada pela alteração da humidade, seja pela rega feita pelo utilizador, seja pela secagem natural da terra.
+
+O sensor envia um sinal analógico ao Arduino (pino A0), que o converte numa percentagem de humidade. Não são usados periféricos do computador (teclado, rato, webcam, microfone...).
 
 **Outputs**
 
-- Ecrã LCD 16x2: apresenta a percentagem de humidade, a representação gráfica da planta e do vaso e a indicação relativa à próxima rega.
-- Serial Monitor: apresenta os valores recolhidos pelo sensor e a percentagem de humidade calculada, permitindo acompanhar as leituras durante os testes.
+O output principal é um ecrã LCD, que mostra:
+- o desenho da planta e do vaso;
+- a percentagem de humidade do solo;
+- uma estimativa de dias até à próxima rega.
 
 ### Componentes utilizados
 
-| Componente | Quantidade |
-|---|---:|
-| Arduino UNO Q | 1 |
-| Sensor de humidade do solo | 1 |
-| LCD 16x2 com comunicação I2C | 1 |
-| Cabos Grove | 2 |
-| Cabo USB | 1 |
+| Componente | Quantidade | Função no projeto | Input / Output |
+|------------|-----------:|-------------------|----------------|
+| Arduino UNO Q | 1 | Microcontrolador (MCU).Processa os dados do sensor e controla o ecrã. | — |
+| Sensor de humidade do solo | 1 | Mede o nível de humidade da terra da planta. | Input |
+| Ecrã LCD 16x2 (I2C) | 1 | Apresenta a percentagem de humidade, a representação gráfica da planta e do vaso e a estimativa de dias até à próxima rega. | Output |
+| Cabos Grove | 2 | Estabelecem as ligações elétricas entre o Arduino, o sensor e o ecrã. | — |
+| Cabo USB | 1 | Fornece alimentação ao Arduino e permite a ligação ao computador para programação e monitorização. | — |
+
 
 ### Esquema do circuito
-
-![Esquema do circuito](https://github.com/MatildePuga/ExFinal-Planta/raw/main/media/esquema.png)
 
 O sensor de humidade e o LCD são ligados ao Arduino. O sensor comunica através de uma entrada analógica, enquanto o ecrã utiliza o protocolo I2C.
 
@@ -80,7 +78,7 @@ O sensor de humidade e o LCD são ligados ao Arduino. O sensor comunica através
 
 O LCD utiliza o endereço I2C `0x3E`, definido no código.
 
-![Fotografia das ligações físicas](https://github.com/MatildePuga/ExFinal-Planta/raw/main/images/liga%C3%A7%C3%A3o.jpg)
+![Descrição da imagem](images/ligação.jpg)
 
 ## d) MCU + Algoritmo
 
