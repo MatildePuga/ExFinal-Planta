@@ -12,9 +12,26 @@
 
 ## a) Conceito / Motivação
 
-[Porquê este objeto? Para quem? O que deve provocar em quem o usa? Descrever a intenção — um propósito (resolver, ajudar, informar) ou uma intenção artística/expressiva. 1 a 2 parágrafos.]
+O nosso projeto é um objeto interativo que mede a humidade do solo de uma planta e comunica o que ela precisa através de um ecrã.
+A ideia nasceu de um problema comum: nem sempre é fácil perceber quando devemos regar uma planta. Tanto a falta como o excesso de água a podem prejudicar. O projeto destina-se a quem tem plantas em casa, mas tem pouca experiência em jardinagem ou dificuldade em manter uma rotina de rega.
+Queremos que o objeto seja mais do que um medidor. Demos "personalidade" à planta: o ecrã mostra uma planta e um vaso com duas expressões diferentes, que representam o estado do solo.
+
+**Humidade adequada:** a planta tem ar saudável e o vaso está feliz.
+**Humidade baixa (no limite definido):** a planta está murcha e o vaso triste.
+
+Desta forma, exploramos a dimensão emocional da interação entre o utilizador e a planta, através de uma associação das necessidades da planta a emoções, incentivando a criação de hábitos de cuidado. 
+
 
 ## b) Referências
+
+**Tamagotchi (Bandai, 1996):** cria uma relação emocional entre o utilizador e uma personagem digital que depende dos seus cuidados. Daqui retirámos a ideia de dar emoções a uma representação digital, para que o utilizador sinta responsabilidade pelas necessidades de outro ser.
+
+![Descrição da imagem](images/tamagotchi.jpg)
+
+**Lua (Mu Design):** um vaso inteligente que usa expressões faciais para comunicar as necessidades da planta, transformando dados de sensores em imagens fáceis de interpretar. Aproxima-se do nosso projeto pelo uso da personificação como forma de comunicação.
+
+**Pixel art:** estilo gráfico que usa pequenos píxeis, normalmente com poucas cores, para representar personagens, objetos e emoções. Permite-nos tirar partido das limitações do ecrã LCD e criar uma identidade visual simples, reconhecível e criativa.
+
 
 [Referências conceptuais, artísticas e de design que sustentam o conceito. Para cada uma: link ou imagem + uma frase sobre o que se retira dela.]
 
