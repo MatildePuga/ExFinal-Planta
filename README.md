@@ -82,12 +82,6 @@ O LCD utiliza o endereço I2C `0x3E`, definido no código.
 
 ## d) MCU + Algoritmo
 
-O projeto foi desenvolvido em C++, utilizando o ambiente Visual Studio Code e as bibliotecas `Arduino.h` e `Wire.h`.
-
-O Arduino funciona como unidade de controlo do sistema: recebe os valores do sensor, interpreta-os, calcula a percentagem de humidade e atualiza a informação apresentada no LCD.
-
-### Como funciona
-
 **Microcontrolador**
 
 O Arduino é o "cérebro" do objeto: recolhe e interpreta os dados do sensor e controla o que aparece no ecrã.
@@ -124,75 +118,19 @@ O sensor não devolve uma percentagem, por isso definimos valores de referência
 | WATER | 30% | Indica rega |
 | LOSS | 5 | Perda diária estimada de humidade |
 
-Exemplos teóricos, calculados com base nos parâmetros do código:
 
-| Valor analógico | Humidade calculada | Informação apresentada |
-|-----------------|--------------------|------------------------|
-| 50 | 0% | Regar hoje |
-| 200 | 25% | Regar hoje |
-| 230 | 30% | Regar hoje |
-| 350 | 50% | Regar em 4 dias |
-| 500 | 75% | Regar em 9 dias |
-| 650 | 100% | Regar em 14 dias |
+**4. Estimativa da próxima rega**
 
+Além da percentagem, o dispositivo estima quantos dias faltam até à próxima rega, para ajudar o utilizador a organizar a rotina.
 
-O limiar de 30% e os valores de calibração podem ser ajustados conforme o comportamento do sensor, o tipo de solo e as necessidades de cada espécie de planta.
+O cálculo assume uma perda diária de 5 pontos percentuais de humidade:
 
+**dias = (humidade atual − 30%) ÷ 5, arredondado para cima**
 
-**4. Interpretação do estado da planta**
+**Exemplo: com 60% de humidade, (60 − 30) ÷ 5 = 6 dias**
 
-O programa utiliza 30% como limite para determinar quando a planta necessita de ser regada.
+Trata-se de uma estimativa simplificada. A velocidade a que o solo seca depende de fatores como a temperatura, a exposição solar, a espécie da planta e o tipo de terra. O dispositivo não mede estes fatores nem regista a evolução da humidade ao longo de vários dias, por isso a previsão usa uma perda diária fixa e não o comportamento real da planta.
 
-- Humidade igual ou inferior a 30%: apresenta a planta murcha e a mensagem «REGAR HOJE».
-- Humidade superior a 30%: apresenta a planta saudável e calcula uma estimativa dos dias até à próxima rega.
-
-**5. Apresentação da informação**
-
-O LCD apresenta a representação gráfica da planta e do vaso, a percentagem de humidade e a indicação relativa à rega. Em simultâneo, os valores do sensor e a percentagem calculada são enviados para o Serial Monitor.
-
-Este ciclo repete-se a cada 500 milissegundos.
-
-### Algoritmo simplificado
-
-```text
-INICIAR
-
-Configurar o sensor
-Iniciar comunicação I2C e série
-Verificar ligação ao LCD
-Inicializar o ecrã
-Carregar caracteres personalizados
-
-REPETIR:
-
-    Ler o sensor 10 vezes
-    Calcular a média das leituras
-
-    Converter o valor numa percentagem
-    Limitar a percentagem entre 0 e 100
-
-    SE humidade <= 30%:
-        Apresentar planta murcha
-        Apresentar "REGAR HOJE"
-
-    SENÃO:
-        Apresentar planta saudável
-        Estimar dias até à próxima rega
-        Apresentar a estimativa
-
-    Enviar valores para o Serial Monitor
-    Esperar 500 milissegundos
-
-FIM DO CICLO
-```
-
-### Caracteres personalizados
-
-Uma das partes do desenvolvimento consistiu na criação de desenhos próprios para o LCD. Como o ecrã tem uma resolução limitada, recorremos a caracteres personalizados, definidos através de matrizes de oito linhas de dados binários.
-
-Cada carácter corresponde a uma grelha de 5 × 8 píxeis. Para construir as representações gráficas da planta e do vaso, combinámos dois caracteres na horizontal, distribuídos pelas duas linhas do ecrã.
-
-Foram criadas duas versões da representação: uma correspondente ao estado saudável e outra ao estado seco. Desta forma, a alteração da humidade também se traduz numa mudança visual.
 
 ### Calibração e estimativa da rega
 
@@ -219,7 +157,30 @@ Esta operação permite estimar o número de dias necessários para a humidade a
 | 75% | Planta saudável | 9 dias |
 | 100% | Planta saudável | 14 dias |
 
+
+O limiar de 30% e os valores de calibração podem ser ajustados conforme o comportamento do sensor, o tipo de solo e as necessidades de cada espécie de planta.
+
 É importante referir que esta previsão é uma estimativa simplificada, baseada numa perda constante de 5 pontos percentuais por dia. Não corresponde a uma medição da evolução real da humidade ao longo dos dias, uma vez que essa variação depende de fatores como a planta, o tipo de solo e as condições ambientais.
+
+**5. Interface gráfica**
+
+O ecrã LCD tem 16 colunas e 2 linhas. Cada carácter é uma grelha de 5 píxeis de largura por 8 de altura.
+Para criar desenhos personalizados, definimos cada carácter com valores binários: cada linha do desenho tem cinco algarismos, em que 1 é um píxel ligado e 0 é um píxel desligado.
+
+Como cada carácter é pequeno, dividimos a planta e o vaso em quatro: dois caracteres na primeira linha e dois na segunda, que juntos formam uma imagem maior.
+
+Criámos duas versões da planta e do vaso, uma para cada estado de humidade. O programa escolhe os caracteres certos através de estruturas condicionais (if), de acordo com os valores do sensor.
+
+Assim, a informação física recolhida no solo é ligada diretamente à sua representação visual, usando as limitações técnicas do ecrã como parte da linguagem gráfica do projeto.
+
+
+### Caracteres personalizados
+
+Uma das partes do desenvolvimento consistiu na criação de desenhos próprios para o LCD. Como o ecrã tem uma resolução limitada, recorremos a caracteres personalizados, definidos através de matrizes de oito linhas de dados binários.
+
+Cada carácter corresponde a uma grelha de 5 × 8 píxeis. Para construir as representações gráficas da planta e do vaso, combinámos dois caracteres na horizontal, distribuídos pelas duas linhas do ecrã.
+
+Foram criadas duas versões da representação: uma correspondente ao estado saudável e outra ao estado seco. Desta forma, a alteração da humidade também se traduz numa mudança visual.
 
 ### Código
 
