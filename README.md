@@ -1,6 +1,6 @@
 # [Nome do projeto]
 
-> [Uma frase que descreve o objeto: «Um objeto que ___ quando ___, para ___.»]
+> Um objeto interativo que mede a humidade do solo e comunica as necessidades de uma planta através de expressões visuais, ajudando o utilizador a perceber quando deve regá-la.
 
 ![Fotografia principal do protótipo](media/foto-principal.jpg)
 
@@ -67,9 +67,13 @@ A planta muda automaticamente conforme os dados do sensor: feliz se a água for 
 
 ## Esquema do circuito
 
+O circuito tem três elementos: o Arduino que é o centro do sistema, o sensor e o ecrã LCD.
+O sensor liga-se à entrada analógica A0, e precisa de alimentação e ligação à terra.
+
+O ecrã LCD comunica por I2C, que usa duas linhas: SDA (dados) e SCL (sincronização). No código, o endereço I2C do ecrã é 0x3E, o que permite ao Arduino identificá-lo.
+
 ![Descrição da imagem](images/ligação.jpg)
 
-![Esquema do circuito](media/esquema.png)
 
 | Pino do Arduino | Ligado a |
 |-----------------|----------|
@@ -79,17 +83,37 @@ A planta muda automaticamente conforme os dados do sensor: feliz se a água for 
 | SDA | LCD – transmissão de dados (I2C) |
 | SCL | LCD – sincronização (I2C) |
 
+
 ## d) MCU + Algoritmo
 
 ### Como funciona
 
-[Explicar a lógica: o que acontece no `setup()` (uma vez) e a cada volta do `loop()`. Pode ser texto, fluxograma ou pseudocódigo.]
+**Microcontrolador**
 
-```text
-SE [condição, ex.: valor do sensor < limiar]
-ENTÃO [ação, ex.: liga o LED]
-SENÃO [ação, ex.: desliga o LED]
-```
+O Arduino é o "cérebro" do objeto: recolhe e interpreta os dados do sensor e controla o que aparece no ecrã.
+O código foi escrito em C++ no Visual Studio Code, com duas bibliotecas: Arduino.h (funções básicas do Arduino) e Wire.h (comunicação I2C com o ecrã). Está organizado em secções: variáveis, comunicação com o ecrã, elementos gráficos, inicialização e execução contínua.
+
+**Arranque - setup()**
+
+Executa-se uma só vez, quando o Arduino é ligado ou reiniciado. Nesta fase:
+- inicia a comunicação com o computador;
+- configura o pino do sensor;
+- estabelece a comunicação I2C e verifica se o ecrã responde (ajuda a detetar falhas nas ligações);
+- configura o LCD e carrega os caracteres personalizados;
+- mostra o nome do projeto durante alguns segundos.
+
+**Ciclo principal - loop()**
+
+Repete-se continuamente. Em cada ciclo:
+- lê o sensor 10 vezes, com 10 ms entre leituras, e calcula a média. Isto reduz pequenas oscilações e torna o valor mais estável.
+- converte a média em percentagem com a função map(), que relaciona os valores analógicos de calibração com uma escala de 0% a 100%. A função constrain() garante que o resultado não sai deste intervalo.
+- decide o que mostrar:
+- humidade ≤ 30%: planta seca, vaso triste e a mensagem «REGAR HOJE»;
+- humidade > 30%: planta saudável, vaso feliz e estimativa de dias até à próxima rega;
+- envia os valores ao Serial Monitor, para acompanhamento no computador;
+- espera 500 ms e repete;
+- calibração do sensor.
+
 
 ### Calibração
 
