@@ -68,13 +68,13 @@ O sensor de humidade e o LCD são ligados ao Arduino. O sensor comunica através
 
 | Componente | Ligação ao Arduino | Função |
 |---|---|---|
-| Sensor | A0 | Leitura analógica da humidade |
-| Sensor | VCC | Alimentação |
-| Sensor | GND | Terra |
-| LCD | SDA | Comunicação de dados I2C |
-| LCD | SCL | Sinal de relógio I2C |
-| LCD | VCC | Alimentação |
-| LCD | GND | Terra |
+| Sensor | VCC | Alimentação elétrica |
+| Sensor | GND | Ligação à terra |
+| Sensor | A0 | Sinal analógico |
+| LCD | VCC | Alimentação elétrica |
+| LCD | GND | Ligação à terra |
+| LCD | DAS | Transmissão de dados |
+| LCD | SCL | Sincronização |
 
 O LCD utiliza o endereço I2C `0x3E`, definido no código.
 
