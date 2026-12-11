@@ -73,7 +73,7 @@ O sensor de humidade e o LCD são ligados ao Arduino. O sensor comunica através
 | Sensor | A0 | Sinal analógico |
 | LCD | VCC | Alimentação elétrica |
 | LCD | GND | Ligação à terra |
-| LCD | DAS | Transmissão de dados |
+| LCD | SDA | Transmissão de dados |
 | LCD | SCL | Sincronização |
 
 O LCD utiliza o endereço I2C `0x3E`, definido no código.
@@ -119,34 +119,20 @@ O sensor não devolve uma percentagem, por isso definimos valores de referência
 | LOSS | 5 | Perda diária estimada de humidade |
 
 
-**4. Estimativa da próxima rega**
+**Estimativa da próxima rega**
 
-Além da percentagem, o dispositivo estima quantos dias faltam até à próxima rega, para ajudar o utilizador a organizar a rotina.
+Para além de apresentar a percentagem de humidade do solo, o dispositivo estima quantos dias faltam até à próxima rega. Esta funcionalidade pretende ajudar o utilizador a organizar os cuidados com a planta.
 
-O cálculo assume uma perda diária de 5 pontos percentuais de humidade:
+O cálculo tem como referência o limite de rega definido nos 30% **(WATER = 30)** e considera uma diminuição fixa de 5 pontos percentuais de humidade por dia **(LOSS = 5)**.
 
-**dias = (humidade atual − 30%) ÷ 5, arredondado para cima**
+A fórmula utilizada no código é:
 
-**Exemplo: com 60% de humidade, (60 − 30) ÷ 5 = 6 dias**
+*days = (humidity - WATER + LOSS - 1) / LOSS;*
 
-Trata-se de uma estimativa simplificada. A velocidade a que o solo seca depende de fatores como a temperatura, a exposição solar, a espécie da planta e o tipo de terra. O dispositivo não mede estes fatores nem regista a evolução da humidade ao longo de vários dias, por isso a previsão usa uma perda diária fixa e não o comportamento real da planta.
+Esta operação permite calcular quantos dias faltam para a humidade atingir o limite de 30%, arredondando o resultado para o número inteiro seguinte.
 
+Exemplo: com uma humidade atual de 60%, o cálculo é (60 - 30 + 5 - 1) / 5, resultando numa estimativa de 6 dias até à próxima rega.
 
-### Calibração e estimativa da rega
-
-Durante a programação, definimos valores de referência para converter as leituras analógicas do sensor numa percentagem de humidade. Estes valores foram ajustados através de testes com diferentes condições do solo.
-
-O limite de rega foi definido nos 30%. Para estimar os dias até à próxima rega, o programa considera uma diminuição fixa de 5 pontos percentuais de humidade por dia (`LOSS = 5`).
-
-O cálculo utilizado é:
-
-```cpp
-days = (humidity - WATER + LOSS - 1) / LOSS;
-```
-
-Esta operação permite estimar o número de dias necessários para a humidade atingir o limite de 30%, arredondando o resultado para cima.
-
-**Exemplos de funcionamento:**
 
 | Humidade atual | Estado apresentado | Estimativa |
 |---:|---|---:|
@@ -158,9 +144,11 @@ Esta operação permite estimar o número de dias necessários para a humidade a
 | 100% | Planta saudável | 14 dias |
 
 
-O limiar de 30% e os valores de calibração podem ser ajustados conforme o comportamento do sensor, o tipo de solo e as necessidades de cada espécie de planta.
+O limite de 30% e os valores de calibração podem ser ajustados de acordo com o comportamento do sensor, o tipo de solo e as necessidades da planta.
 
-É importante referir que esta previsão é uma estimativa simplificada, baseada numa perda constante de 5 pontos percentuais por dia. Não corresponde a uma medição da evolução real da humidade ao longo dos dias, uma vez que essa variação depende de fatores como a planta, o tipo de solo e as condições ambientais.
+É importante referir que esta previsão é simplificada. O programa assume uma perda constante de 5 pontos percentuais por dia, não acompanhando a evolução real da humidade ao longo do tempo. Na realidade, a velocidade a que o solo seca depende de fatores como a temperatura, a exposição solar, a espécie da planta e o tipo de terra. Como o dispositivo não mede estas condições, os dias apresentados devem ser entendidos como uma estimativa e não como uma previsão exata da próxima rega.
+
+
 
 **5. Interface gráfica**
 
@@ -174,22 +162,22 @@ Criámos duas versões da planta e do vaso, uma para cada estado de humidade. O 
 Assim, a informação física recolhida no solo é ligada diretamente à sua representação visual, usando as limitações técnicas do ecrã como parte da linguagem gráfica do projeto.
 
 
-### Caracteres personalizados
-
-Uma das partes do desenvolvimento consistiu na criação de desenhos próprios para o LCD. Como o ecrã tem uma resolução limitada, recorremos a caracteres personalizados, definidos através de matrizes de oito linhas de dados binários.
-
-Cada carácter corresponde a uma grelha de 5 × 8 píxeis. Para construir as representações gráficas da planta e do vaso, combinámos dois caracteres na horizontal, distribuídos pelas duas linhas do ecrã.
-
-Foram criadas duas versões da representação: uma correspondente ao estado saudável e outra ao estado seco. Desta forma, a alteração da humidade também se traduz numa mudança visual.
-
 ### Código
 
 O código completo encontra-se disponível no ficheiro `src/main.cpp` deste repositório.
 
 ## e) Referências técnicas
 
-- [upir: OLEDs are Everywhere](https://www.youtube.com/watch?v=yhJNsQIChqI) — referência para explorar a criação de imagens através de píxeis em pequenos ecrãs.
-- [Wokwi – Simulação do circuito](https://wokwi.com/projects/384807026722470913) — utilizado para explorar ligações e testar possíveis configurações antes da montagem física.
+**upir: OLEDs are Everywhere**
+Vídeo do Youtube sobre como usar pequenos ecrãs com Arduino e exemplo parecido ao projeto. 
+**O que aproveitámos:** ajudou-nos a perceber o que era possível fazer com ecrãs pequenos, nomeadamente desenhar imagens pixel a pixel, o que serviu de inspiração para a planta e o vaso.
+Link: https://www.youtube.com/watch?v=yhJNsQIChqI
+
+**Projeto Wokwi (upir)**
+Simulador online onde se pode montar e testar circuitos de Arduino sem material físico.
+**O que aproveitámos:** não usámos o código diretamente, mas serviu-nos para explorar o que seria possível fazer e para ver como funcionariam os materiais antes de os termos connosco.
+Link: https://wokwi.com/projects/384807026722470913
+
 
 ## Registo do protótipo
 
@@ -201,27 +189,32 @@ Durante o desenvolvimento, fomos construindo e testando o circuito, a programaç
 
 **[Adicionar vídeo de demonstração]**
 
-## Processo e experimentação
+## Processo
 
-Ao longo do desenvolvimento, uma das primeiras dificuldades foi compreender as ligações entre os diferentes componentes, nomeadamente a distinção entre alimentação, terra e comunicação de dados. A exploração do simulador Wokwi ajudou-nos a antecipar algumas destas ligações antes de passarmos à montagem física.
+**Dificuldades**
 
-Outra dificuldade foi trabalhar com as limitações do LCD e perceber como construir representações gráficas reconhecíveis através de caracteres personalizados. Foi necessário experimentar diferentes combinações de píxeis até conseguirmos representar a planta e o vaso nos dois estados.
+Perceber algumas ligações. No início não era claro como ligar o sensor e o ecrã ao Arduino. Foi preciso perceber que fio ia para onde, o que cada ligação fazia, como VCC ser o fio que transmite energia e o que significa cada sigla. 
 
-Também realizámos vários testes com o sensor para perceber o comportamento das leituras e ajustar os valores de referência utilizados na conversão da humidade. A utilização da média de dez leituras foi uma opção para tornar os valores apresentados menos sujeitos a oscilações.
+“Acender” os pixéis certos. O ecrã LCD só está preparado para texto, então tivemos de aprender a criar caracteres personalizados, definindo cada pixel como 0 e 1, sendo 0 apagado e 1 acesso. 
 
-Ao nível da interface, procurámos encontrar uma forma de apresentar os dados sem tornar a leitura demasiado técnica. A representação visual da planta permitiu associar a informação numérica a um estado mais facilmente compreensível.
+**Iterações**
+
+Calibração: o sensor devolve valores analógicos, por isso testámos o sensor em condições diferentes para definir os valores do solo seco e húmido. 
+
+Estabilização das leituras. Inicialmente os valores oscilavam muito, então, passámos a fazer dez leituras e a calcular a média. 
+
+Interface. Começámos com uma ideia de desenho da planta e do vaso, mas ao longo do projeto sentimos a necessidade de a alterar, para que adequasse ao que tínhamos imaginado que seria um ser vivo com expressões. 
+
 
 ### Relação com o projeto (com)FORMA
 
-Embora este exercício não tenha uma relação direta com o projeto (com)FORMA, permitiu explorar uma área diferente do design e experimentar a integração entre objetos físicos, programação e interação.
-
-O desenvolvimento do *Plant Monitor* contribuiu para compreender melhor como a tecnologia pode ser utilizada para criar objetos que respondem ao ambiente e comunicam informação ao utilizador. Foi também uma oportunidade para explorar uma abordagem mais interativa ao design, que poderá ser útil em projetos futuros.
+O nosso projeto não tem uma articulação direta com o (com)FORMA. No entanto, a experiência de criar um objeto interativo, que combina sensores, ecrã e código, foi muito enriquecedora e despertou o nosso interesse por este tipo de projetos. 
 
 ## Utilização de Inteligência Artificial
 
-Durante o desenvolvimento do projeto, recorremos ao ChatGPT como ferramenta de apoio à compreensão e resolução de problemas técnicos. Foi utilizado para ajudar a interpretar instruções de programação, compreender erros e esclarecer dúvidas relacionadas com o funcionamento do Arduino e as ligações entre os componentes.
+Durante o desenvolvimento do trabalho recorremos ao uso da Inteligência Artificial “ChatGPT” no modelo Plus. Escolhemos utilizar esta IA porque tivemos acesso a este modelo mais avançado e achámos uma mais valia aproveitá-lo para auxiliar no decorrer do trabalho. 
+Foi utilizada para correção de erros, explicação de algumas instâncias no código e na montagem do Arduino. 
 
-A ferramenta funcionou como apoio ao processo de aprendizagem e experimentação, sendo as decisões e os testes realizados no contexto do desenvolvimento do projeto.
 
 ## Como reproduzir o projeto
 
