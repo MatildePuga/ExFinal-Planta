@@ -109,6 +109,10 @@ Repete-se continuamente. Em cada ciclo:
 - espera 500 ms e repete;
 - calibração do sensor.
 
+O fluxograma seguinte sintetiza a sequência de funcionamento do programa, desde a leitura do sensor até à atualização da informação apresentada no ecrã LCD.
+
+![Descrição da imagem](images/fluxograma.png)
+
 O sensor não devolve uma percentagem, por isso definimos valores de referência para interpretar as leituras:
 
 | Variável | Valor | Função |
