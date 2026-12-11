@@ -4,8 +4,8 @@
 
 ![Fotografia principal do protótipo](media/foto-principal.jpg)
 
-**Dupla:** [Nome 1] · [Nome 2]\
-**Turma:** [TJ / TL / TM]\
+**Dupla:** Carolina Aniceto · Matilde Puga\
+**Turma:** TL\
 **Design de Inovação · Exercício Final de Computação Física · ESELx 2026/27**
 
 ---
@@ -26,19 +26,15 @@ Desta forma, exploramos a dimensão emocional da interação entre o utilizador 
 
 **Tamagotchi (Bandai, 1996):** cria uma relação emocional entre o utilizador e uma personagem digital que depende dos seus cuidados. Daqui retirámos a ideia de dar emoções a uma representação digital, para que o utilizador sinta responsabilidade pelas necessidades de outro ser.
 
-![Descrição da imagem](images/tamagotchi.jpg)
+![Descrição da imagem](images/Tamagotchi (Bandai, 1996).jpg)
 
 **Lua (Mu Design):** um vaso inteligente que usa expressões faciais para comunicar as necessidades da planta, transformando dados de sensores em imagens fáceis de interpretar. Aproxima-se do nosso projeto pelo uso da personificação como forma de comunicação.
 
+![Descrição da imagem](images/Lua (Mu Design).jpg)
+
 **Pixel art:** estilo gráfico que usa pequenos píxeis, normalmente com poucas cores, para representar personagens, objetos e emoções. Permite-nos tirar partido das limitações do ecrã LCD e criar uma identidade visual simples, reconhecível e criativa.
 
-
-[Referências conceptuais, artísticas e de design que sustentam o conceito. Para cada uma: link ou imagem + uma frase sobre o que se retira dela.]
-
-- **[Autor / título da obra](https://link)** — [o que se retira desta referência]
-- **[Autor / título da obra](https://link)** — [o que se retira desta referência]
-
-![Referência visual](media/referencia-01.jpg)
+![Descrição da imagem](images/Pixel art.jpg)
 
 ## c) Inputs / Outputs
 
