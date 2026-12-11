@@ -88,22 +88,55 @@ O Arduino funciona como unidade de controlo do sistema: recebe os valores do sen
 
 ### Como funciona
 
-**1. Inicialização**
+Microcontrolador
+O Arduino é o "cérebro" do objeto: recolhe e interpreta os dados do sensor e controla o que aparece no ecrã.
+O código foi escrito em C++ no Visual Studio Code, com duas bibliotecas: Arduino.h (funções básicas do Arduino) e Wire.h (comunicação I2C com o ecrã). Está organizado em secções: variáveis, comunicação com o ecrã, elementos gráficos, inicialização e execução contínua.
+Arranque - setup()
+Executa-se uma só vez, quando o Arduino é ligado ou reiniciado. Nesta fase:
+inicia a comunicação com o computador;
+configura o pino do sensor;
+estabelece a comunicação I2C e verifica se o ecrã responde (ajuda a detetar falhas nas ligações);
+configura o LCD e carrega os caracteres personalizados;
+mostra o nome do projeto durante alguns segundos.
 
-Quando o dispositivo é ligado, o programa inicia a comunicação série e a comunicação I2C. De seguida, verifica se o LCD responde ao endereço definido, inicializa o ecrã e carrega os caracteres gráficos personalizados na sua memória. Durante este processo, apresenta a mensagem «PLANT MONITOR» e «A iniciar...».
+Ciclo principal - loop()
+Repete-se continuamente. Em cada ciclo:
+lê o sensor 10 vezes, com 10 ms entre leituras, e calcula a média. Isto reduz pequenas oscilações e torna o valor mais estável.
+converte a média em percentagem com a função map(), que relaciona os valores analógicos de calibração com uma escala de 0% a 100%. A função constrain() garante que o resultado não sai deste intervalo.
+decide o que mostrar:
+humidade ≤ 30%: planta seca, vaso triste e a mensagem «REGAR HOJE»;
+humidade > 30%: planta saudável, vaso feliz e estimativa de dias até à próxima rega;
+envia os valores ao Serial Monitor, para acompanhamento no computador;
+espera 500 ms e repete;
+calibração do sensor.
 
-**2. Leitura do sensor**
+O sensor não devolve uma percentagem, por isso definimos valores de referência para interpretar as leituras:
 
-O programa realiza dez leituras consecutivas do sensor, com um intervalo de 10 milissegundos entre cada uma. Calcula depois a média dessas leituras, procurando reduzir as variações entre valores consecutivos.
+| Variável | Valor | Função |
+|------------|-----------:|-------------------|----------------|
+| DRY | 50 | Referência de solo seco |
+| WET | 650 | Referência de solo húmido |
+| WATER | 30% | Indica rega |
+| LOSS | 5 | Perda diária estimada de humidade |
 
-**3. Conversão dos valores**
+Variável	Valor	Função
+DRY	50	Valor analógico de referência para o solo seco.
+WET	650	Valor analógico de referência para o solo húmido.
+WATER	30	Percentagem de humidade abaixo da qual é indicada a necessidade de rega.
+LOSS	5	Redução estimada de 5 pontos percentuais de humidade por dia.
 
-A leitura analógica é convertida numa percentagem de humidade entre 0% e 100%, utilizando os valores de referência definidos no código:
+Exemplos teóricos, calculados com base nos parâmetros do código:
 
-- `DRY = 50`: referência para o solo seco.
-- `WET = 650`: referência para o solo húmido.
+Valor analógico                     Humidade calculada                 Informação apresentada
+50                                                                     0%                                                                      Regar hoje
+200                                                                 25%                                                                     Regar hoje
+230                                                                 30%                                                                     Regar hoje
+350                                                                 50%                                                            Rega em 4 dias
+500                                                                 75%                                                            Rega em 9 dias
+650                                                                100%                                                        Rega em 14 dias
 
-Os valores são limitados ao intervalo entre 0 e 100%.
+O limiar de 30% e os valores de calibração podem ser ajustados conforme o comportamento do sensor, o tipo de solo e as necessidades de cada espécie de planta.
+
 
 **4. Interpretação do estado da planta**
 
