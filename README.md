@@ -113,7 +113,7 @@ calibração do sensor.
 O sensor não devolve uma percentagem, por isso definimos valores de referência para interpretar as leituras:
 
 | Variável | Valor | Função |
-|------------|-----------:|-------------------|----------------|
+|----------|-------|---------------------------|
 | DRY | 50 | Referência de solo seco |
 | WET | 650 | Referência de solo húmido |
 | WATER | 30% | Indica rega |
