@@ -38,39 +38,46 @@ Desta forma, exploramos a dimensão emocional da interação entre o utilizador 
 
 ## c) Inputs / Outputs
 
+**Input**
+
+O input principal é um sensor de humidade do solo, inserido na terra. A interação é desencadeada pela alteração da humidade, seja pela rega feita pelo utilizador, seja pela secagem natural da terra.
+
+O sensor envia um sinal analógico ao Arduino (pino A0), que o converte numa percentagem de humidade. Não são usados periféricos do computador (teclado, rato, webcam, microfone...).
+
+**Output**
+
+O output principal é um ecrã LCD, que mostra:
+- o desenho da planta e do vaso;
+- a percentagem de humidade do solo;
+- uma estimativa de dias até à próxima rega.
+
+A planta muda automaticamente conforme os dados do sensor: feliz se a água for adequada, triste se a terra estiver seca. Cria-se assim um ciclo: o dispositivo comunica uma necessidade, o utilizador rega, o sensor deteta a mudança e o ecrã reage.
+
+
 ### Componentes
 
 | Componente | Quantidade | Função no projeto | Input / Output |
 |------------|-----------:|-------------------|----------------|
-| Arduino UNO | 1 | Microcontrolador (MCU) | — |
+| Arduino UNO Q | 1 | Microcontrolador (MCU).Processa os dados do sensor e controla o ecrã. | — |
 | Sensor de humidade do solo | 1 | Mede o nível de humidade da terra da planta. | Input |
 | Ecrã LCD 16x2 (I2C) | 1 | Apresenta a percentagem de humidade, a representação gráfica da planta e do vaso e a estimativa de dias até à próxima rega. | Output |
 | Cabos Grove | 2 | Estabelecem as ligações elétricas entre o Arduino, o sensor e o ecrã. | — |
 | Cabo USB | 1 | Fornece alimentação ao Arduino e permite a ligação ao computador para programação e monitorização. | — |
 
-### Ligação ao computador (se existir)
-
-[Apagar esta secção se o projeto não usar o computador.]
-
-| Sentido | O que circula pela porta série | Exemplo |
-|---------|--------------------------------|---------|
-| Computador → Arduino (input) | [ex.: tecla premida, volume do microfone, dados da webcam] | [o que provoca no objeto] |
-| Arduino → Computador (output) | [ex.: valor do sensor enviado com `Serial.println()`] | [o que aparece no ecrã / projetor / som] |
-
-- **Sketch p5.js:** [link para o repositório]
-- **GitHub Pages:** [link para a página]
 
 ## Esquema do circuito
 
-[Esquema desenhado (Tinkercad, Fritzing ou à mão) e/ou fotografia legível da montagem. Indicar os pinos usados.]
+![Descrição da imagem](images/ligação.jpg)
 
 ![Esquema do circuito](media/esquema.png)
 
 | Pino do Arduino | Ligado a |
 |-----------------|----------|
-| [A0] | [sinal do LDR] |
-| [13] | [LED] |
-| 5V / GND | [alimentação] |
+| A0 | Sensor de humidade do solo – sinal analógico |
+| 5V / VCC | Alimentação do sensor e do LCD |
+| GND | Ligação à terra do sensor e do LCD |
+| SDA | LCD – transmissão de dados (I2C) |
+| SCL | LCD – sincronização (I2C) |
 
 ## d) MCU + Algoritmo
 
