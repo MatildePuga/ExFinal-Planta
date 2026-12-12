@@ -82,13 +82,13 @@ O LCD utiliza o endereço I2C `0x3E`, definido no código.
 
 ## d) MCU + Algoritmo
 
-**Microcontrolador**
+### Microcontrolador
 
 O Arduino é o "cérebro" do objeto: recolhe e interpreta os dados do sensor e controla o que aparece no ecrã.
 
 O código foi escrito em C++ no Visual Studio Code, com duas bibliotecas: Arduino.h (funções básicas do Arduino) e Wire.h (comunicação I2C com o ecrã). Está organizado em secções: variáveis, comunicação com o ecrã, elementos gráficos, inicialização e execução contínua.
 
-**Arranque - setup()**
+### Arranque - setup()
 
 Executa-se uma só vez, quando o Arduino é ligado ou reiniciado. Nesta fase:
 - inicia a comunicação com o computador;
@@ -97,7 +97,7 @@ Executa-se uma só vez, quando o Arduino é ligado ou reiniciado. Nesta fase:
 - configura o LCD e carrega os caracteres personalizados;
 - mostra o nome do projeto durante alguns segundos.
 
-**Ciclo principal - loop()**
+### Ciclo principal - loop()
 
 Repete-se continuamente. Em cada ciclo:
 - lê o sensor 10 vezes, com 10 ms entre leituras, e calcula a média. Isto reduz pequenas oscilações e torna o valor mais estável.
@@ -123,7 +123,7 @@ O sensor não devolve uma percentagem, por isso definimos valores de referência
 | LOSS | 5 | Perda diária estimada de humidade |
 
 
-**Estimativa da próxima rega**
+### Estimativa da próxima rega
 
 Para além de apresentar a percentagem de humidade do solo, o dispositivo estima quantos dias faltam até à próxima rega. Esta funcionalidade pretende ajudar o utilizador a organizar os cuidados com a planta.
 
@@ -231,5 +231,3 @@ Foi utilizada para correção de erros, explicação de algumas instâncias no c
 7. Colocar o sensor no solo e acompanhar a informação apresentada no LCD.
 
 **Repositório:** https://github.com/MatildePuga/ExFinal-Planta
-
-**[Adicionar ligação ao guia de instalação, se existir]**
