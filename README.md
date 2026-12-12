@@ -108,7 +108,7 @@ Repete-se continuamente. Em cada ciclo:
 
 O fluxograma seguinte sintetiza a sequência de funcionamento do programa, desde a leitura do sensor até à atualização da informação apresentada no ecrã LCD.
 
-![Descrição da imagem](images/fluxograma.png)
+![Descrição da imagem](images/fluxograma.jpg)
 
 O sensor não devolve uma percentagem, por isso definimos valores de referência para interpretar as leituras:
 
