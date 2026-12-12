@@ -25,16 +25,11 @@ Desta forma, o projeto procura transformar uma leitura técnica numa comunicaç�
 
 **Tamagotchi (Bandai, 1996):** cria uma relação emocional entre o utilizador e uma personagem digital que depende dos seus cuidados. Daqui retirámos a ideia de dar emoções a uma representação digital, para que o utilizador sinta responsabilidade pelas necessidades de outro ser.
 
-![Descrição da imagem](images/tamagotchi.jpg)
-
 **Lua (Mu Design):** um vaso inteligente que usa expressões faciais para comunicar as necessidades da planta, transformando dados de sensores em imagens fáceis de interpretar. Aproxima-se do nosso projeto pelo uso da personificação como forma de comunicação.
-
-![Descrição da imagem](images/lua.jpg)
 
 **Pixel art:** estilo gráfico que usa pequenos píxeis, normalmente com poucas cores, para representar personagens, objetos e emoções. Permite-nos tirar partido das limitações do ecrã LCD e criar uma identidade visual simples, reconhecível e criativa.
 
-![Descrição da imagem](images/pixelart.jpg)
-
+![Descrição da imagem](images/referencias.jpg)
 
 ## c) Inputs / Outputs
 
