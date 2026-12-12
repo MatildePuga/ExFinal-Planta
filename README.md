@@ -242,7 +242,7 @@ Durante o desenvolvimento, fomos construindo e testando o circuito, a programaç
 
 (ADICIONAR FOTOGRAFIAS DO PROTÓTIPO FINAL)
 
-(ADICIONAR VÍDEO DE DEMONSTRAÇÃO)
+![Descrição da imagem](images/video.mp4)
 
 Nota sobre as imagens do circuito:
 
