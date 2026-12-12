@@ -2,7 +2,7 @@
 
 > Um monitor de humidade do solo que acompanha o estado de uma planta e indica quando precisa de ser regada, ajudando a simplificar os cuidados diários.
 
-![Fotografia principal do projeto](https://github.com/MatildePuga/ExFinal-Planta/raw/main/media/foto-principal.jpg)
+![Descrição da imagem](images/prototipo.jpg)
 
 **Carolina Aniceto · Matilde Puga**  
 Turma TL  
@@ -153,8 +153,7 @@ O limite de 30% e os valores de calibração podem ser ajustados de acordo com o
 É importante referir que esta previsão é simplificada. O programa assume uma perda constante de 5 pontos percentuais por dia, não acompanhando a evolução real da humidade ao longo do tempo. Na realidade, a velocidade a que o solo seca depende de fatores como a temperatura, a exposição solar, a espécie da planta e o tipo de terra. Como o dispositivo não mede estas condições, os dias apresentados devem ser entendidos como uma estimativa e não como uma previsão exata da próxima rega.
 
 
-
-**5. Interface gráfica**
+### Interface gráfica
 
 O ecrã LCD tem 16 colunas e 2 linhas. Cada carácter é uma grelha de 5 píxeis de largura por 8 de altura.
 Para criar desenhos personalizados, definimos cada carácter com valores binários: cada linha do desenho tem cinco algarismos, em que 1 é um píxel ligado e 0 é um píxel desligado.
@@ -175,13 +174,14 @@ O código completo encontra-se disponível no ficheiro `src/main.cpp` deste repo
 **upir: OLEDs are Everywhere**
 Vídeo do Youtube sobre como usar pequenos ecrãs com Arduino e exemplo parecido ao projeto. 
 **O que aproveitámos:** ajudou-nos a perceber o que era possível fazer com ecrãs pequenos, nomeadamente desenhar imagens pixel a pixel, o que serviu de inspiração para a planta e o vaso.
+
 Link: https://www.youtube.com/watch?v=yhJNsQIChqI
 
 **Projeto Wokwi (upir)**
 Simulador online onde se pode montar e testar circuitos de Arduino sem material físico.
 **O que aproveitámos:** não usámos o código diretamente, mas serviu-nos para explorar o que seria possível fazer e para ver como funcionariam os materiais antes de os termos connosco.
-Link: https://wokwi.com/projects/384807026722470913
 
+Link: https://wokwi.com/projects/384807026722470913
 
 ## Registo do protótipo
 
