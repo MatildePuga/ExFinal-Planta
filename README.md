@@ -42,7 +42,7 @@ Desta forma, o projeto procura transformar uma leitura técnica numa comunicaç�
 
 O input principal é um sensor de humidade do solo, inserido na terra. A interação é desencadeada pela alteração da humidade, seja pela rega feita pelo utilizador, seja pela secagem natural da terra.
 
-O sensor envia um sinal analógico ao Arduino (pino A0), que o converte numa percentagem de humidade. Não são usados periféricos do computador (teclado, rato, webcam, microfone...).
+O sensor envia um sinal analógico para a entrada A0 da Grove Base Shield, que está encaixada sobre o Arduino UNO Q. O microcontrolador interpreta esse valor e converte-o numa percentagem de humidade.
 
 **Outputs**
 
@@ -56,15 +56,17 @@ O output principal é um ecrã LCD, que mostra:
 | Componente | Quantidade | Função no projeto | Input / Output |
 |------------|-----------:|-------------------|----------------|
 | Arduino UNO Q | 1 | Microcontrolador (MCU).Processa os dados do sensor e controla o ecrã. | — |
+| Grove Base Shield | 1 | Placa de expansão encaixada sobre o Arduino UNO Q, que disponibiliza os conectores Grove para ligar o sensor e o ecrã. | — |
 | Sensor de humidade do solo | 1 | Mede o nível de humidade da terra da planta. | Input |
 | Ecrã LCD 16x2 (I2C) | 1 | Apresenta a percentagem de humidade, a representação gráfica da planta e do vaso e a estimativa de dias até à próxima rega. | Output |
-| Cabos Grove | 2 | Estabelecem as ligações elétricas entre o Arduino, o sensor e o ecrã. | — |
+| Cabos Grove | 2 | Estabelecem as ligações entre o sensor, o ecrã e a Grove Base Shield. | — |
 | Cabo USB | 1 | Fornece alimentação ao Arduino e permite a ligação ao computador para programação e monitorização. | — |
+
 
 
 ### Esquema do circuito
 
-O sensor de humidade e o LCD são ligados ao Arduino. O sensor comunica através de uma entrada analógica, enquanto o ecrã utiliza o protocolo I2C.
+O sensor de humidade e o LCD são ligados à Grove Base Shield, que está encaixada sobre o Arduino UNO Q. O sensor utiliza a entrada analógica A0, enquanto o ecrã utiliza a ligação I2C.
 
 | Componente | Ligação ao Arduino | Função |
 |---|---|---|
@@ -76,7 +78,7 @@ O sensor de humidade e o LCD são ligados ao Arduino. O sensor comunica através
 | LCD | SDA | Transmissão de dados |
 | LCD | SCL | Sincronização |
 
-O LCD utiliza o endereço I2C `0x3E`, definido no código.
+A Grove Base Shield permite estabelecer estas ligações através dos conectores Grove, sem necessidade de ligar diretamente os cabos aos pinos do Arduino UNO Q. O LCD utiliza o endereço I2C `0x3E`, definido no código.
 
 ![Descrição da imagem](images/ligação.jpg)
 
@@ -84,7 +86,7 @@ O LCD utiliza o endereço I2C `0x3E`, definido no código.
 
 ### Microcontrolador
 
-O Arduino é o "cérebro" do objeto: recolhe e interpreta os dados do sensor e controla o que aparece no ecrã.
+O Arduino é o "cérebro" do objeto: recolhe e interpreta os dados do sensor e controla o que aparece no ecrã. A Grove Base Shield encontra-se encaixada sobre o Arduino UNO Q e funciona como interface de ligação entre o microcontrolador, o sensor de humidade e o ecrã LCD.
 
 O código foi escrito em C++ no Visual Studio Code, com duas bibliotecas: Arduino.h (funções básicas do Arduino) e Wire.h (comunicação I2C com o ecrã). Está organizado em secções: variáveis, comunicação com o ecrã, elementos gráficos, inicialização e execução contínua.
 
@@ -192,6 +194,10 @@ Durante o desenvolvimento, fomos construindo e testando o circuito, a programaç
 **[Adicionar fotografias do protótipo final]**
 
 **[Adicionar vídeo de demonstração]**
+
+**Nota sobre as imagens do circuito**
+
+Ao longo do README são apresentadas imagens de diferentes momentos do desenvolvimento. Algumas fotografias correspondem ao circuito utilizado como referência para a explicação das ligações e do funcionamento do projeto. No entanto, as imagens mais recentes, incluindo as do protótipo final e o vídeo de demonstração, mostram uma montagem adaptada, uma vez que deixámos de ter acesso ao circuito inicial e tivemos de utilizar um LCD diferente. Por esse motivo, podem existir diferenças entre as ligações e os componentes visíveis nas fotografias.
 
 ## Processo
 
