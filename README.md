@@ -242,8 +242,7 @@ Durante o desenvolvimento, fomos construindo e testando o circuito, a programaç
 
 (ADICIONAR FOTOGRAFIAS DO PROTÓTIPO FINAL)
 
-<video src="./videos/video.mp4" controls width="600">
-</video>
+https://github.com/user-attachments/assets/9a7e14af-2ee1-4af8-b524-89acc2692543
 
 Nota sobre as imagens do circuito:
 
