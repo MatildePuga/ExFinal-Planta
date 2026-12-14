@@ -245,6 +245,7 @@ Nota sobre as imagens do circuito:
 
 Ao longo do README são apresentadas imagens de diferentes momentos do desenvolvimento. Algumas fotografias correspondem ao circuito utilizado como referência para a explicação das ligações e do funcionamento do projeto. No entanto, as imagens mais recentes, incluindo as do protótipo final e o vídeo de demonstração, mostram uma montagem adaptada, uma vez que deixámos de ter acesso ao circuito inicial e tivemos de utilizar um LCD diferente. Por esse motivo, podem existir diferenças entre as ligações e os componentes visíveis nas fotografias.
 
+
 ## Processo
 
 **Dificuldades**
@@ -261,6 +262,7 @@ Estabilização das leituras: Inicialmente os valores oscilavam muito, então pa
 
 Interface: Começámos com uma ideia de desenho da planta e do vaso, mas ao longo do projeto sentimos a necessidade de a alterar, para que se adequasse ao que tínhamos imaginado que seria um ser vivo com expressões.
 
+
 ### Possibilidade de desenvolvimento do produto final
 
 Para além do protótipo desenvolvido, imaginámos uma possível evolução do Plant Monitor enquanto produto final, procurando tornar a sua utilização mais prática, intuitiva e autónoma.
@@ -272,6 +274,7 @@ Imaginámos também a possibilidade de incluir uma configuração inicial, na qu
 Esta versão manteria, de forma integrada e adaptada, os principais componentes utilizados no protótipo, nomeadamente o microcontrolador, o sensor de humidade e o ecrã. Poderia ainda incluir botões de configuração e uma bateria recarregável, permitindo uma utilização independente.
 
 O objetivo seria transformar o Plant Monitor num objeto compacto e fácil de utilizar, que simplificasse o acompanhamento das plantas e pudesse adaptar-se a diferentes espécies e necessidades.
+
 
 ![Descrição da imagem](images/forma.jpg)
 > *Contém mídia editada por IA*
