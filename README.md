@@ -250,17 +250,14 @@ Ao longo do README são apresentadas imagens de diferentes momentos do desenvolv
 
 **Dificuldades**
 
-Perceber as ligações: No início não era claro como ligar o sensor e o ecrã ao Arduino. Foi preciso perceber que fio ia para onde, o que cada ligação fazia, como o VCC ser o fio que transmite energia e o que significa cada sigla.
-
-Criar os desenhos no LCD: O ecrã LCD só está preparado para apresentar texto, por isso tivemos de aprender a criar caracteres personalizados, definindo cada píxel como 0 ou 1, sendo 0 apagado e 1 ligado.
+- Perceber as ligações: No início não era claro como ligar o sensor e o ecrã ao Arduino. Foi preciso perceber que fio ia para onde, o que cada ligação fazia, como o VCC ser o fio que transmite energia e o que significa cada sigla.
+- Criar os desenhos no LCD: O ecrã LCD só está preparado para apresentar texto, por isso tivemos de aprender a criar caracteres personalizados, definindo cada píxel como 0 ou 1, sendo 0 apagado e 1 ligado.
 
 **Iterações**
 
-Calibração: O sensor devolve valores analógicos, por isso testámos o sensor em condições diferentes para definir os valores de referência do solo seco e húmido.
-
-Estabilização das leituras: Inicialmente os valores oscilavam muito, então passámos a fazer dez leituras e a calcular a média. 
-
-Interface: Começámos com uma ideia de desenho da planta e do vaso, mas ao longo do projeto sentimos a necessidade de a alterar, para que se adequasse ao que tínhamos imaginado que seria um ser vivo com expressões.
+- Calibração: O sensor devolve valores analógicos, por isso testámos o sensor em condições diferentes para definir os valores de referência do solo seco e húmido.
+- Estabilização das leituras: Inicialmente os valores oscilavam muito, então passámos a fazer dez leituras e a calcular a média. 
+- Interface: Começámos com uma ideia de desenho da planta e do vaso, mas ao longo do projeto sentimos a necessidade de a alterar, para que se adequasse ao que tínhamos imaginado que seria um ser vivo com expressões.
 
 
 ### Possibilidade de desenvolvimento do produto final
