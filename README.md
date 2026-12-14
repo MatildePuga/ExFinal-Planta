@@ -91,6 +91,7 @@ A Grove Base Shield permite estabelecer estas ligações através dos conectores
 Os conectores Grove asseguram também as ligações de alimentação (VCC) e terra (GND) dos componentes.
 
 ![Descrição da imagem](images/ligação.jpg)
+> *Imagem editada por IA*
 
 
 ## d) MCU + Algoritmo
@@ -133,6 +134,7 @@ A função `loop()` repete-se continuamente. Em cada ciclo, o programa:
 O fluxograma seguinte sintetiza a sequência de funcionamento do programa, desde a leitura do sensor até à atualização da informação apresentada no ecrã LCD.
 
 ![Descrição da imagem](images/fluxograma.jpg)
+> *Imagem editada por IA*
 
 
 ### Calibração do sensor
