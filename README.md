@@ -260,6 +260,20 @@ Estabilização das leituras: Inicialmente os valores oscilavam muito, então pa
 
 Interface: Começámos com uma ideia de desenho da planta e do vaso, mas ao longo do projeto sentimos a necessidade de a alterar, para que se adequasse ao que tínhamos imaginado que seria um ser vivo com expressões.
 
+### Possibilidade de desenvolvimento do produto final
+
+Para além do protótipo desenvolvido, imaginámos uma possível evolução do Plant Monitor enquanto produto final, procurando tornar a sua utilização mais prática, intuitiva e autónoma.
+
+A ideia seria integrar o ecrã e o sensor numa única estrutura, com o ecrã na parte superior e a sonda de medição incorporada na parte inferior, permitindo introduzir diretamente o dispositivo na terra do vaso.
+
+Imaginámos também a possibilidade de incluir uma configuração inicial, na qual o utilizador pudesse selecionar o tipo de planta e personalizar o respetivo perfil, de acordo com as suas necessidades de humidade e condições de cultivo. Depois desta configuração, o dispositivo faria a monitorização autonomamente, apresentando no ecrã os valores de humidade e indicações sobre a necessidade de rega.
+
+Esta versão manteria, de forma integrada e adaptada, os principais componentes utilizados no protótipo, nomeadamente o microcontrolador, o sensor de humidade e o ecrã. Poderia ainda incluir botões de configuração e uma bateria recarregável, permitindo uma utilização independente.
+
+O objetivo seria transformar o Plant Monitor num objeto compacto e fácil de utilizar, que simplificasse o acompanhamento das plantas e pudesse adaptar-se a diferentes espécies e necessidades.
+
+![Descrição da imagem](images/forma.jpg)
+
 
 ### Relação com o projeto (com)FORMA
 
