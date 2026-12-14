@@ -240,9 +240,7 @@ Link: https://wokwi.com/projects/384807026722470913
 
 Durante o desenvolvimento, fomos construindo e testando o circuito, a programação e a interface visual, procurando garantir que os diferentes elementos funcionavam em conjunto.
 
-(ADICIONAR FOTOGRAFIAS DO PROTÓTIPO FINAL)
-
-https://github.com/user-attachments/assets/9a7e14af-2ee1-4af8-b524-89acc2692543
+https://github.com/user-attachments/assets/06d49595-f70a-49dc-a8d6-c8b575a9b659
 
 Nota sobre as imagens do circuito:
 
