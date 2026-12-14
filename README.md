@@ -209,8 +209,6 @@ O programa escolhe os caracteres certos através de estruturas condicionais (if)
 
 Assim, a informação física recolhida no solo é ligada diretamente à sua representação visual, usando as limitações técnicas do ecrã como parte da linguagem gráfica do projeto.
 
-(IMAGENS – REPRESENTAÇÃO DOS DOIS ESTADOS DO LCD)
-
 
 ### Código
 
