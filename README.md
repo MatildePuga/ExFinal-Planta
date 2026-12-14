@@ -271,6 +271,7 @@ Esta versão manteria, de forma integrada e adaptada, os principais componentes 
 O objetivo seria transformar o Plant Monitor num objeto compacto e fácil de utilizar, que simplificasse o acompanhamento das plantas e pudesse adaptar-se a diferentes espécies e necessidades.
 
 
+
 ![Descrição da imagem](images/forma.jpg)
 > *Contém mídia editada por IA*
 
