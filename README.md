@@ -1,4 +1,4 @@
-# Plant Monitor
+# BLOOMIE
 
 > Um monitor de humidade do solo que acompanha o estado de uma planta e indica quando precisa de ser regada, ajudando a simplificar os cuidados diários.
 
@@ -239,10 +239,9 @@ Link: https://wokwi.com/projects/384807026722470913
 
 Durante o desenvolvimento, fomos construindo e testando o circuito, a programação e a interface visual, procurando garantir que os diferentes elementos funcionavam em conjunto.
 
-https://github.com/user-attachments/assets/06d49595-f70a-49dc-a8d6-c8b575a9b659
+https://youtu.be/slNQWGPko58?is=unQEbmGCu44e7nFu
 
 Nota sobre as imagens do circuito:
-
 Ao longo do README são apresentadas imagens de diferentes momentos do desenvolvimento. Algumas fotografias correspondem ao circuito utilizado como referência para a explicação das ligações e do funcionamento do projeto. No entanto, as imagens mais recentes, incluindo as do protótipo final e o vídeo de demonstração, mostram uma montagem adaptada, uma vez que deixámos de ter acesso ao circuito inicial e tivemos de utilizar um LCD diferente. Por esse motivo, podem existir diferenças entre as ligações e os componentes visíveis nas fotografias.
 
 
