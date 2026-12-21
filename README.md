@@ -12,7 +12,7 @@ Design de Inovação · Exercício Final de Computação Física · ESELx 2026/2
 
 ## a) Conceito / Motivação
 
-O Plant Monitor é um dispositivo interativo que permite acompanhar a humidade do solo de uma planta, apresentando essa informação de forma simples e visual.
+O Bloomie é um dispositivo interativo que permite acompanhar a humidade do solo de uma planta, apresentando essa informação de forma simples e visual.
 
 O projeto parte da dificuldade que algumas pessoas sentem em perceber quando devem regar as suas plantas, sobretudo quando não têm experiência em jardinagem ou ainda não desenvolveram uma rotina de cuidados. Através de um sensor de humidade, o dispositivo recolhe informação do solo e comunica o seu estado através de um ecrã LCD.
 
@@ -261,13 +261,13 @@ Ao longo do README são apresentadas imagens de diferentes momentos do desenvolv
 
 ### Possibilidade de desenvolvimento do produto final
 
-Para além do protótipo desenvolvido, imaginámos uma possível evolução do Plant Monitor enquanto produto final, procurando tornar a sua utilização mais prática, intuitiva e autónoma. A ideia seria integrar o ecrã e o sensor numa única estrutura, com o ecrã na parte superior e a sonda de medição incorporada na parte inferior, permitindo introduzir diretamente o dispositivo na terra do vaso.
+Para além do protótipo desenvolvido, imaginámos uma possível evolução do Bloomie enquanto produto final, procurando tornar a sua utilização mais prática, intuitiva e autónoma. A ideia seria integrar o ecrã e o sensor numa única estrutura, com o ecrã na parte superior e a sonda de medição incorporada na parte inferior, permitindo introduzir diretamente o dispositivo na terra do vaso.
 
 Imaginámos também a possibilidade de incluir uma configuração inicial, na qual o utilizador pudesse selecionar o tipo de planta e personalizar o respetivo perfil, de acordo com as suas necessidades de humidade e condições de cultivo. Depois desta configuração, o dispositivo faria a monitorização autonomamente, apresentando no ecrã os valores de humidade e indicações sobre a necessidade de rega.
 
 Esta versão manteria, de forma integrada e adaptada, os principais componentes utilizados no protótipo, nomeadamente o microcontrolador, o sensor de humidade e o ecrã. Poderia ainda incluir botões de configuração e uma bateria recarregável, permitindo uma utilização independente.
 
-O objetivo seria transformar o Plant Monitor num objeto compacto e fácil de utilizar, que simplificasse o acompanhamento das plantas e pudesse adaptar-se a diferentes espécies e necessidades.
+O objetivo seria transformar o Bloomie num objeto compacto e fácil de utilizar, que simplificasse o acompanhamento das plantas e pudesse adaptar-se a diferentes espécies e necessidades.
 
 
 
